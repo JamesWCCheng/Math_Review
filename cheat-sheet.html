@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula &amp; Concept Cheat Sheet · SAT-Style Math Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>
+          Grade 7–8A Math Review
+          <span class="brand-sub">SAT-Style Practice Studio</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link active" href="cheat-sheet.html">Cheat Sheet</a>
+        <a class="nav-link" href="exam.html?track=cumulative&amp;set=1">Cumulative (10 Sets)</a>
+        <a class="nav-link" href="exam.html?track=grade8a&amp;set=1">Grade 8A (5 Sets)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div style="margin-bottom:18px;">
+      <span class="badge badge-neutral">Quick Reference · 7上 + 7下 + 8上</span>
+      <h1 class="section-title" style="margin-top:8px;">Formula &amp; Concept Cheat Sheet</h1>
+      <p class="section-desc" style="margin-bottom:0;">
+        Review every core formula, English–Chinese SAT vocabulary bridge, common traps, and quick mental checks before tackling the practice sets.
+      </p>
+    </div>
+
+    <div class="controls-bar no-print">
+      <div class="filter-tabs" role="tablist" aria-label="Filter by grade">
+        <button class="tab-btn active" data-grade="ALL" type="button">All Topics (16)</button>
+        <button class="tab-btn" data-grade="7A" type="button">7上 · Grade 7 Fall (5)</button>
+        <button class="tab-btn" data-grade="7B" type="button">7下 · Grade 7 Spring (6)</button>
+        <button class="tab-btn" data-grade="8A" type="button">8上 · Grade 8 Fall (5)</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input id="cheatSearch" class="search-input" type="search" placeholder="Search formula, trap, or 中文名詞..." aria-label="Search cheat sheet" />
+        <button id="printCheatBtn" class="btn btn-sm" type="button">Print Sheet</button>
+      </div>
+    </div>
+
+    <div id="cheatCount" class="no-print" style="font-size:0.85rem;color:var(--ink-subtle);margin-bottom:12px;"></div>
+    <div id="cheatGrid" class="cheat-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Grade 7–8A SAT-Style Math Review · Keep practicing steadily—consistency beats cramming!
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="assets/js/app-common.js"></script>
+  <script src="assets/js/cheat-sheet-data.js"></script>
+  <script src="assets/js/cheat-sheet.js"></script>
+</body>
+</html>

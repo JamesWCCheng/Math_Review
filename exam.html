@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Exam · Grade 7–8A SAT-Style Math Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>
+          Grade 7–8A Math Review
+          <span class="brand-sub">SAT-Style Practice Studio</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="cheat-sheet.html">Cheat Sheet</a>
+        <a id="navCum" class="nav-link" href="exam.html?track=cumulative&amp;set=1">Cumulative (10 Sets)</a>
+        <a id="nav8A" class="nav-link" href="exam.html?track=grade8a&amp;set=1">Grade 8A (5 Sets)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="exam-toolbar no-print">
+      <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+        <div class="filter-tabs">
+          <button id="trackCumBtn" type="button" class="tab-btn">Cumulative (7th + 8A · 10 Sets)</button>
+          <button id="track8ABtn" type="button" class="tab-btn">Grade 8A Mastery (5 Sets)</button>
+        </div>
+        <div id="setPills" class="set-pills"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <div class="timer-box">
+          <span>Timer:</span>
+          <span id="timerDisplay">00:00</span>
+          <button id="timerToggleBtn" type="button" class="btn btn-sm">Start</button>
+          <button id="timerResetBtn" type="button" class="btn btn-sm">Reset</button>
+        </div>
+        <button id="markDoneBtn" type="button" class="btn btn-sm btn-primary">Mark Set Done</button>
+        <button id="clearWorkBtn" type="button" class="btn btn-sm">Clear Work</button>
+        <button id="printBtn" type="button" class="btn btn-sm">Print Paper</button>
+      </div>
+    </div>
+
+    <div id="examHeader" class="card" style="margin-bottom:20px;"></div>
+    <div id="examBody"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Grade 7–8A SAT-Style Math Review · Your answers and scratchpad notes are saved automatically in this browser.
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="assets/js/app-common.js"></script>
+  <script src="assets/js/questions-data.js"></script>
+  <script src="assets/js/exam.js"></script>
+</body>
+</html>
