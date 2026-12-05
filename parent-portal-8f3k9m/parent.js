@@ -6,6 +6,7 @@
   let activeTrack = params.get("track") === "grade8a" ? "grade8a" : "cumulative";
   let activeSetNum = parseInt(params.get("set") || "1", 10);
   let keyOnlyMode = false;
+  let langMode = "bilingual"; // "bilingual" | "zh" | "en"
 
   const trackCumBtn = document.getElementById("pTrackCumBtn");
   const track8ABtn = document.getElementById("pTrack8ABtn");
@@ -15,6 +16,7 @@
   const summaryEl = document.getElementById("pSetSummary");
   const keyTableWrap = document.getElementById("pKeyTableWrap");
   const solutionsWrap = document.getElementById("pSolutionsWrap");
+  const langBtns = document.querySelectorAll(".tab-btn[data-lang]");
 
   function syncUrl() {
     const url = new URL(window.location.href);
@@ -51,10 +53,53 @@
   }
 
   function formatAnswerDisplay(q) {
+    const ansText = (langMode === "zh" && q.answerTextZh) ? q.answerTextZh : q.answerText;
     if (q.type === "mc") {
-      return `(${esc(q.answerLetter)}) ${q.answerText}`;
+      return `(${esc(q.answerLetter)}) ${ansText}`;
     }
-    return q.answerText;
+    if (langMode === "bilingual" && q.answerTextZh && q.answerTextZh !== q.answerText) {
+      return `${q.answerText} <span style="font-weight:500;opacity:0.9;">/ ${q.answerTextZh}</span>`;
+    }
+    return ansText;
+  }
+
+  function renderPromptBlock(q) {
+    if (langMode === "zh") {
+      return `<div class="q-prompt">${q.promptZh || q.prompt}</div>`;
+    }
+    if (langMode === "en") {
+      return `<div class="q-prompt">${q.prompt}</div>`;
+    }
+    return `
+      <div class="q-prompt">${q.prompt}</div>
+      ${q.promptZh ? `<div class="zh-prompt-box"><span class="zh-label">中文題目</span><div>${q.promptZh}</div></div>` : ""}
+    `;
+  }
+
+  function renderSolutionBlock(q) {
+    const showEn = langMode === "en" || langMode === "bilingual";
+    const showZh = langMode === "zh" || langMode === "bilingual";
+
+    const enSol = showEn ? `<div class="solution-steps">${q.solution}</div>` : "";
+    const zhSol = showZh && q.solutionZh
+      ? `<div class="solution-steps ${showEn ? "zh-solution-box" : ""}"><span class="zh-label">中文詳解</span>${q.solutionZh}</div>`
+      : "";
+
+    let trapHtml = "";
+    if (showEn && showZh && q.trap && q.trapZh) {
+      trapHtml = `
+        <div class="trap-box" style="margin-top:10px;">
+          <div><strong>Common Trap / Teaching Note:</strong> ${q.trap}</div>
+          <div style="margin-top:4px;padding-top:4px;border-top:1px solid #fde68a;"><strong>常見陷阱與教學提醒：</strong> ${q.trapZh}</div>
+        </div>
+      `;
+    } else if (showZh && q.trapZh) {
+      trapHtml = `<div class="trap-box" style="margin-top:10px;"><strong>常見陷阱與教學提醒：</strong> ${q.trapZh}</div>`;
+    } else if (q.trap) {
+      trapHtml = `<div class="trap-box" style="margin-top:10px;"><strong>Common Trap / Teaching Note:</strong> ${q.trap}</div>`;
+    }
+
+    return `${enSol}${zhSol}${trapHtml}`;
   }
 
   function renderContent() {
@@ -72,13 +117,12 @@
     summaryEl.innerHTML = `
       <div class="badge-row" style="margin-bottom:6px;">
         <span class="badge badge-neutral">${esc(trackLabel)}</span>
-        <span class="badge badge-success">Parent Answer Key &amp; Walkthrough</span>
+        <span class="badge badge-success">Parent Answer Key &amp; Bilingual Walkthrough</span>
       </div>
       <h2 style="margin:0;">Set ${setObj.setNumber}: ${esc(setObj.subtitle)}</h2>
       <p class="card-muted" style="margin-top:4px;">${esc(setObj.focusNote || "")}</p>
     `;
 
-    // Quick Answer Key Table
     keyTableWrap.innerHTML = `
       <h3 style="margin:0 0 10px;">Quick Grading Answer Key · Set ${setObj.setNumber}</h3>
       <div style="overflow-x:auto;">
@@ -116,7 +160,7 @@
 
     const letters = ["A", "B", "C", "D"];
     solutionsWrap.innerHTML = `
-      <h3 style="margin:10px 0 14px;">Step-by-Step Solutions &amp; Teaching Notes</h3>
+      <h3 style="margin:10px 0 14px;">Step-by-Step Solutions &amp; Teaching Notes (步驟詳解)</h3>
       ${setObj.questions.map((q) => {
         const t = TOPICS[q.topic] || { grade: "8A", gradeLabel: "8上", en: q.topic, zh: "" };
         const diagramHtml = q.diagram ? `<div class="diagram-wrap">${renderDiagramSVG(q.diagram)}</div>` : "";
@@ -138,13 +182,12 @@
                 ${q.difficulty === "challenge" ? '<span class="badge badge-challenge">Challenge ★</span>' : ""}
               </div>
             </div>
-            <div class="q-prompt">${q.prompt}</div>
+            ${renderPromptBlock(q)}
             ${diagramHtml}
             ${optsHtml}
             <div class="solution-box">
               <div class="solution-answer-banner">Answer: ${formatAnswerDisplay(q)}</div>
-              <div class="solution-steps">${q.solution}</div>
-              ${q.trap ? `<div class="trap-box" style="margin-top:10px;"><strong>Common Trap / Teaching Note:</strong> ${q.trap}</div>` : ""}
+              ${renderSolutionBlock(q)}
             </div>
           </article>
         `;
@@ -158,6 +201,15 @@
     renderPills();
     renderContent();
   }
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      langBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      langMode = btn.dataset.lang;
+      renderContent();
+    });
+  });
 
   trackCumBtn.addEventListener("click", () => {
     activeTrack = "cumulative";

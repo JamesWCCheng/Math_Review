@@ -739,6 +739,32 @@ body.parent-theme .hero-card {
   margin: 6px 0;
 }
 
+.zh-prompt-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.zh-solution-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--accent-border);
+}
+
+.zh-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
 .coverage-table {
   width: 100%;
   border-collapse: collapse;
